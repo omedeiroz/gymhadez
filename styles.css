@@ -52,3 +52,4 @@ svg.chart{width:100%;height:190px;display:block;overflow:visible;stroke:none}.ch
 body::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:var(--bg);z-index:3}body:has(.cover)::before{display:none}
 @media(prefers-reduced-motion:no-preference){#view.in>*{animation:in .28s ease-out both}dialog[open]{animation:in .22s ease-out}}@keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.del{color:#ff9d9d}

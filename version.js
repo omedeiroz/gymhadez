@@ -1,2 +1,2 @@
-// Mude aqui a cada publicação: o app avisa quem já tem instalado.
-self.APP_VERSION = '1.1.0';
+// Mude aqui e em sw.js a cada publicação.
+self.APP_VERSION = '1.2.0';

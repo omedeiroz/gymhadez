@@ -14,7 +14,7 @@ const norm = s => String(s).trim().toLowerCase().normalize('NFD').replace(/[\u03
 const pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const P = {
   play: 'M7 4l13 8-13 8z', list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', chart: 'M4 19V5M4 19h16M8 15l4-5 3 3 5-7', user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',
-  check: 'M5 13l5 5L20 7', back: 'M15 5l-7 7 7 7', up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 5v14M6 13l6 6 6-6', x: 'M6 6l12 12M18 6L6 18', more: 'M5 12h.01M12 12h.01M19 12h.01', plus: 'M12 5v14M5 12h14', swap: 'M4 8h15l-4-4M20 16H5l4 4', next: 'M9 5l7 7-7 7', clock: 'M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2.5 2M9 2h6', search: 'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5',
+  check: 'M5 13l5 5L20 7', back: 'M15 5l-7 7 7 7', up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 5v14M6 13l6 6 6-6', x: 'M6 6l12 12M18 6L6 18', more: 'M5 12h.01M12 12h.01M19 12h.01', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5', plus: 'M12 5v14M5 12h14', swap: 'M4 8h15l-4-4M20 16H5l4 4', next: 'M9 5l7 7-7 7', clock: 'M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2.5 2M9 2h6', search: 'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5',
   barbell: 'M2 12h20M6 7v10M18 7v10M9 9.5v5M15 9.5v5', dumbbell: 'M9 12h6M5 8h4v8H5zM15 8h4v8h-4zM2.5 10v4M21.5 10v4', cable: 'M5 21V3h12v5M17 8v3M13 15l4-4 4 4M5 21h6', machine: 'M4 21V4M4 6h9v5H4M13 8h5v9M14 17h7M4 21h12', body: 'M12 6.5a2 2 0 100-4 2 2 0 000 4zM12 9v6M5 9h14M12 15l-4 6M12 15l4 6'
 };
 const ico = n => html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
@@ -103,7 +103,7 @@ const V = {
     <div class="pad"><label class="title"><small>Nome da ficha</small><input id="f-name-in" data-in="fname" maxlength="40" value="${f.name}"></label></div>
     <div class="pad stack">${f.ex.map((x, i) => html`<article class="card exc"><div class="row">${tile(x.name)}<button class="open grow" data-a="editEx" data-i="${i}"><b>${x.name}</b><small>${x.gear || groupOf(x.name)}</small></button><button class="ico" data-a="exMenu" data-i="${i}" aria-label="Opções de ${x.name}">${ico('more')}</button></div>
       <div class="cells">${cell(i, 'sets', 'séries', x.sets, 'numeric')}${cell(i, 'reps', 'reps', x.reps, 'text')}${cell(i, 'kg', 'kg', raw(x.kg), 'decimal')}${cell(i, 'rest', 'pausa (s)', x.rest, 'numeric')}</div>
-      <div class="row"><button class="grow sm" data-a="swapEx" data-i="${i}">${ico('swap')}Trocar</button><button class="ico sm" data-a="move" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="Subir ${x.name}">${ico('up')}</button><button class="ico sm" data-a="move" data-i="${i}" data-d="1" ${i < f.ex.length - 1 ? '' : 'disabled'} aria-label="Descer ${x.name}">${ico('down')}</button></div></article>`)}
+      <div class="row"><button class="grow sm" data-a="swapEx" data-i="${i}">${ico('swap')}Trocar</button><button class="ico sm" data-a="move" data-i="${i}" data-d="-1" ${i ? '' : 'disabled'} aria-label="Subir ${x.name}">${ico('up')}</button><button class="ico sm" data-a="move" data-i="${i}" data-d="1" ${i < f.ex.length - 1 ? '' : 'disabled'} aria-label="Descer ${x.name}">${ico('down')}</button><button class="ico sm del" data-a="delEx" data-i="${i}" aria-label="Remover ${x.name} da ficha">${ico('trash')}</button></div></article>`)}
     ${!f.ex.length && html`<div class="card stack"><h2>Agora os exercícios</h2><p class="mut">Você pode marcar vários de uma vez e criar os que não estiverem na lista.</p></div>`}
     <button class="${f.ex.length ? 'wide' : 'go'}" data-a="pick">${ico('plus')}Adicionar exercícios</button>${f.ex.length > 0 && html`<button class="go" data-a="start" data-id="${f.id}">${ico('play')}Iniciar treino</button>`}</div>`;
   },
@@ -282,7 +282,7 @@ const A = {
   exMenu(x) { editing = +x.i; open(html`<div class="stack"><h2>${ficha(arg).ex[editing].name}</h2><button class="wide" data-a="swapEx" data-i="${x.i}">Trocar por outro</button><button class="wide" data-a="editEx" data-i="${x.i}">Aparelho, regulagem e observação</button><button class="wide" data-a="dupEx">Duplicar</button><button class="wide" data-a="delEx">Remover da ficha</button><button class="link" data-a="close">Cancelar</button></div>`); },
   dupEx() { const l = ficha(arg).ex; l.splice(editing + 1, 0, { ...l[editing], id: Store.uid() }); save(); close(); draw(); },
   cur(x) { d.active.cur = +x.i; save(); draw(true); },
-  delEx() { const f = ficha(arg), i = editing, [x] = f.ex.splice(i, 1); save(); close(); draw(); toast(`${x.name} removido.`, 'Desfazer', () => { f.ex.splice(i, 0, x); save(); draw(); }); },
+  delEx(x0) { const f = ficha(arg), i = x0.i == null ? editing : +x0.i, [x] = f.ex.splice(i, 1); save(); close(); draw(); toast(`${x.name} removido.`, 'Desfazer', () => { f.ex.splice(i, 0, x); save(); draw(); }); },
 
   start(x) {
     Sound.unlock(); const f = ficha(x.id);
@@ -400,12 +400,12 @@ draw();
 
 // ---------- instalação e atualização ----------
 if (!PREVIEW && 'serviceWorker' in navigator) {
-  let had = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) location.reload(); had = true; });
-  navigator.serviceWorker.register('sw.js').then(reg => {
-    const offer = w => toast('Tem uma versão nova do app.', 'Atualizar', () => w.postMessage('atualizar'));
-    if (reg.waiting && had) offer(reg.waiting);
-    reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); }); });
+  let had = !!navigator.serviceWorker.controller, fresh = false;
+  // versão nova: recarrega na hora, ou espera se houver treino, janela aberta ou digitação
+  const reload = () => { if (fresh && !d?.active && !sheet.open && !document.activeElement?.matches('input,select')) { fresh = false; location.reload(); } };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) { fresh = true; reload(); } had = true; });
+  setInterval(reload, 3000);
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
     document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
   }).catch(() => {});
 }

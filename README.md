@@ -18,7 +18,7 @@ Abra o link no Safari, toque em Compartilhar e em **Adicionar à Tela de Início
 
 ## Publicar uma versão
 
-Mude o número em `version.js` e faça push. Quem já instalou recebe o aviso de atualização.
+Mude o número em `version.js` e em `sw.js` e faça push. O app instalado se atualiza sozinho ao ser aberto.
 
 ## Rodar localmente
 
