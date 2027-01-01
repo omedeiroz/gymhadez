@@ -1,6 +1,6 @@
 # GymHadez
 
-PWA de academia: fichas, aparelhos, séries, cargas, descanso cronometrado, peso corporal e histórico. HTML, CSS e JavaScript puros, sem build.
+PWA de academia: fichas, aparelhos, séries, cargas, troca de exercícios, descanso cronometrado, peso corporal e histórico. HTML, CSS e JavaScript puros, sem build.
 
 **App:** https://omedeiroz.github.io/gymhadez/
 

@@ -48,7 +48,7 @@
     }
   };
 
-  const blank = () => ({ v: 1, profile: { height: null, goal: null, rest: 60, sound: true }, weights: [], fichas: [], sessions: [], active: null });
+  const blank = () => ({ v: 1, profile: { height: null, goal: null, rest: 60, sound: true }, weights: [], fichas: [], custom: [], sessions: [], active: null });
   const Store = {
     uid, blank,
     load(id) { const d = read(DATA + id), b = blank(); return d ? { ...b, ...d, profile: { ...b.profile, ...d.profile } } : b; },
@@ -60,6 +60,7 @@
         && d.fichas.every(f => f && f.id && Array.isArray(f.ex)) && d.weights.every(w => w && +w.t && +w.kg)
         && d.sessions.every(s => s && +s.start && +s.end && Array.isArray(s.ex) && s.ex.every(x => x && Array.isArray(x.sets)));
       if (!ok) throw Error('Esse arquivo não é um backup do GymHadez.');
+      d.custom = Array.isArray(d.custom) ? d.custom.filter(c => c && typeof c.name === 'string') : [];
       const b = blank(); return { ...b, ...d, profile: { ...b.profile, ...d.profile }, active: null };
     }
   };
